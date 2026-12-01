@@ -13,6 +13,11 @@ function showSection() {
   }
 }
 
+document.querySelector('.skip').addEventListener('click', event => {
+  event.preventDefault();
+  document.querySelector('#content').focus();
+});
+
 window.addEventListener('hashchange', showSection);
 showSection();
 
@@ -130,19 +135,19 @@ function renderMarketing() {
   document.querySelector('#campaign-total').value = formatNumber.format(total) + ' / ' + formatNumber.format(progress.max);
 }
 
-function selectRecord(event, list, update) {
+function selectRecord(event, detail, update) {
   const button = event.target.closest('button[data-index]');
   if (!button) return;
   const index = Number(button.dataset.index);
   update(index);
-  list.querySelector(`[data-index="${index}"]`).focus();
+  detail.querySelector('h2').focus();
 }
 
-caseList.addEventListener('click', event => selectRecord(event, caseList, index => {
+caseList.addEventListener('click', event => selectRecord(event, caseDetail, index => {
   caseIndex = index;
   renderCase();
 }));
-postList.addEventListener('click', event => selectRecord(event, postList, index => {
+postList.addEventListener('click', event => selectRecord(event, postDetail, index => {
   postIndex = index;
   renderMarketing();
 }));
