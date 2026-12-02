@@ -35,3 +35,7 @@ node --test test/*.test.mjs
 ```
 
 The [Release Desk quickstart](https://github.com/samehmp4/studio-fieldkit#quickstart) shows how to run Orbit's workflow tests as part of a release review and add manual playtest evidence.
+
+## License
+
+[MIT](LICENSE)
