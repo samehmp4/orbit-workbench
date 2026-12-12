@@ -61,6 +61,7 @@ const caseDetail = document.querySelector('#case-detail');
 const postDetail = document.querySelector('#post-detail');
 let caseIndex = 0;
 let postIndex = 0;
+const metricDrafts = new Map();
 const formatNumber = new Intl.NumberFormat('en');
 
 function fillList(list, records, selected) {
@@ -129,6 +130,12 @@ function renderMarketing() {
     <div class="actions">${postActions[post.state].map(actionButton).join('')}</div>
     ${post.state === 'Published' ? metricsForm(post.results) : ''}`;
 
+  const draft = metricDrafts.get(post.id);
+  if (draft) {
+    const form = postDetail.querySelector('#metrics-form');
+    for (const [name, value] of draft) form.elements.namedItem(name).value = value;
+  }
+
   const progress = document.querySelector('#campaign-progress');
   const total = totalImpressions(posts);
   progress.value = total;
@@ -172,6 +179,13 @@ postDetail.addEventListener('click', event => {
   announcement.textContent = 'Post status is now ' + updated.state;
 });
 
+postDetail.addEventListener('input', event => {
+  const form = event.target.form;
+  if (form?.id === 'metrics-form') {
+    metricDrafts.set(posts[postIndex].id, new FormData(form));
+  }
+});
+
 postDetail.addEventListener('submit', event => {
   event.preventDefault();
   try {
@@ -180,6 +194,7 @@ postDetail.addEventListener('submit', event => {
     event.target.querySelector('.error').textContent = error.message;
     return;
   }
+  metricDrafts.delete(posts[postIndex].id);
   renderMarketing();
   document.querySelector('#metrics-form button').focus();
   announcement.textContent = 'Campaign results updated';
